@@ -333,6 +333,46 @@ body.aslan-mode.vip-gold #roachWrap svg{filter:drop-shadow(0 0 12px rgba(251,191
 .rtrack{flex:1;height:18px;background:rgba(127,127,127,.25);border-radius:9px;overflow:hidden}
 .rbar{height:100%;width:0;background:#f59e0b;border-radius:9px}
 @media (max-height:660px){#gameOv.lingo-mode #lSub{display:none}#gameOv.lingo-mode .lk{padding:5.5px 0}#gameOv.lingo-mode .lgrid{width:min(100%,200px)}}
+/* ===== Takımlar & Haftalık Lig (v1.8) ===== */
+.lgban{text-align:center;font:700 13.5px/1.4 var(--f-body);padding:9px 12px;margin:0 0 10px;border-radius:14px;background:rgba(255,210,63,.12);border:2px solid var(--accent)}
+.lgban small{color:var(--muted);font-weight:700}
+.tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm-box{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:inherit;min-height:96px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.tm-box b{font:700 16px var(--f-display)}
+.tm-box small{font-size:12.5px;color:var(--muted);word-break:break-word}
+.tm-wide{grid-column:1/-1}
+.tm-badge{background:var(--accent2);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}
+.tm-list{list-style:none;padding:0;margin:0 0 6px;max-height:52vh;overflow:auto}
+.tm-row{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 12px;margin:0 0 6px;border-radius:14px;border:2px solid var(--line);background:var(--surface)}
+li.tm-row[data-act]{cursor:pointer}
+.tm-row b{flex:1;min-width:0;word-break:break-word}
+.tm-row.me{border-color:var(--accent);background:rgba(255,210,63,.12)}
+.tm-rk{min-width:34px;text-align:center;font:700 14px var(--f-display)}
+.tm-pt{font:700 16px var(--f-display);color:var(--accent);white-space:nowrap}
+.tm-champ{color:var(--accent);font-weight:800}
+.tm-date{display:block;text-align:left}
+.tm-sec{margin:14px 0 6px;font:700 16px var(--f-display)}
+.tm-toggle{margin-bottom:8px}.tm-toggle .btn{flex:1}
+.tm-status,.tm-foot{margin:0 0 8px}.tm-foot{margin-top:12px}
+.tm-count{margin:0 0 8px;text-align:left}
+.tm-empty{list-style:none;padding:8px}
+.tm-full{width:100%;margin-top:6px}
+.tm-create{margin:8px 0}.tm-create input{flex:1 1 180px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.tm-head{text-align:center;margin-bottom:10px}.tm-title{font:700 20px var(--f-display)}
+.tm-members{margin-bottom:10px}
+.tm-kick{padding:3px 8px;font-size:11px;margin-left:6px}
+.tm-mini{padding:4px 9px;font-size:12px}
+.tm-emo{display:flex;flex-wrap:wrap;gap:6px}
+.tm-emo-b{font-size:20px;width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--surface);cursor:pointer}
+.tm-emo-b.on{border-color:var(--accent);background:rgba(255,210,63,.18)}
+.tm-input{flex:1 1 160px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;font-weight:800}
+.tm-res{margin-top:6px}
+.tm-disband{margin-top:14px}
+#tmInV{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:inherit;font-weight:800;font-size:17px;text-align:center}
+.tm-x{padding:1px 6px;font-size:10.5px}
+.tm-admrow{flex-direction:column;align-items:stretch}
+.tm-names{text-align:left;font-size:12px;word-break:break-word}
+#teamSheet .tm-row{margin-right:0}
 </style>
 </head>
 <body>
@@ -346,11 +386,12 @@ body.aslan-mode.vip-gold #roachWrap svg{filter:drop-shadow(0 0 12px rgba(251,191
 <g fill="#2ee6d6"><rect x="80" y="76" width="9" height="9"/><rect x="68" y="86" width="9" height="9"/><rect x="82" y="92" width="6" height="6"/></g></svg>
   <h1>PİKSEL<br>ARENA</h1>
   <p><b id="count"></b> oyun · tek arena, tek sıralama</p>
-  <div class="tools who"><button class="btn pri" id="hBoard">🏆 Sıralama</button><button class="btn" id="hName">👤</button></div>
+  <div class="tools who"><button class="btn pri" id="hBoard">🏆 Sıralama</button><button class="btn" id="hTeams">🛡️ Takımlar</button><button class="btn" id="hName">👤</button></div>
   <div class="tools"><button class="btn" id="hRandom">🎲 Şansıma</button><button class="btn" id="hSound">🔊 Ses</button><button class="btn" id="hSet">⚙️ Ayarlar</button></div>
   <div id="instRow" hidden><button type="button" class="btn pri" id="hInstall">📲 Telefona uygulama olarak yükle</button></div>
 </header>
 <main>
+  <div id="leagueBanner"></div>
   <input class="search" id="q" type="search" placeholder="🔎 Oyun ara…" aria-label="Oyun ara">
   <nav class="cats" id="cats" aria-label="Kategoriler"></nav>
   <div class="ordrow" id="ordRow"><button type="button" class="btn" id="ordBtn">↕️ Yerleri değiştir</button></div>
@@ -388,6 +429,9 @@ body.aslan-mode.vip-gold #roachWrap svg{filter:drop-shadow(0 0 12px rgba(251,191
 <div class="dlg" id="rstDlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="rstTitle" aria-describedby="rstText"><div><h2 id="rstTitle">Skor sıfırlansın mı?</h2><p id="rstNum">Adım 1 / 2</p><p id="rstText"></p><div id="rstType" hidden><label for="rstIn">Onaylamak için <b>SIFIRLA</b> yaz</label><input id="rstIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12"></div><div id="rstErr" role="alert"></div><div class="row ctr"><button type="button" class="btn" id="rstNo">Vazgeç</button><button type="button" class="btn red" id="rstYes">Devam et</button></div></div></div>
 <div class="dlg" id="delDlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="delTitle" aria-describedby="delText"><div><h2 id="delTitle">Sıralamadan silinsin mi?</h2><p id="delText"></p><label class="chk"><input type="checkbox" id="delWipe"> Bu telefondaki skorlarımı da sil</label><p class="note">İşaretlemezsen skorların telefonda kalır; yeniden ad seçersen sıralamaya tekrar gönderilir.</p><div id="delErr" role="alert"></div><div class="row ctr"><button type="button" class="btn" id="delNo">Vazgeç</button><button type="button" class="btn red" id="delYes">Evet, sil</button></div></div></div>
 <div class="dlg" id="nameDlg" hidden role="dialog" aria-modal="true" aria-labelledby="nmTitle"><div><h2 id="nmTitle">Hoş geldin!</h2><p>Sıralamada görünecek adını yaz. Sonradan değiştirirsen skorların yeni adına geçer.</p><input id="nmIn" maxlength="16" autocomplete="nickname" aria-label="Oyuncu adı" placeholder="Oyuncu adın"><div id="nmErr" role="alert"></div><div class="row ctr"><button class="btn" id="nmCancel">Vazgeç</button><button class="btn pri" id="nmOk">Kaydet</button></div></div></div>
+<div class="full" id="teamSheet" hidden role="dialog" aria-modal="true" aria-label="Takımlar ve lig"><div class="gin"><div class="gtop"><button type="button" class="btn" id="tmBack" hidden aria-label="Geri">←</button><b id="tmT">🛡️ Takımlar & Lig</b><button type="button" class="btn" id="tmClose">✕ Kapat</button></div><div id="tmBody"></div></div></div>
+<div class="dlg" id="tmInDlg" hidden role="dialog" aria-modal="true" aria-labelledby="tmInT" style="z-index:97"><div><h2 id="tmInT"></h2><p class="note" id="tmInP"></p><input id="tmInV" autocomplete="off" maxlength="20"><div id="tmInErr" role="alert"></div><div class="row ctr"><button type="button" class="btn" id="tmInNo">Vazgeç</button><button type="button" class="btn pri" id="tmInYes">Tamam</button></div></div></div>
+<div class="dlg" id="tmCfmDlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="tmCfT" style="z-index:97"><div><h2 id="tmCfT"></h2><p id="tmCfP"></p><div class="row ctr"><button type="button" class="btn" id="tmCfNo">Vazgeç</button><button type="button" class="btn red" id="tmCfYes">Evet</button></div></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ================= ÇEKİRDEK ================= */
@@ -2694,6 +2738,7 @@ function setRender(){
     (canVib()?sw1('vib','Titreşim','Gol, patlatma ve oyun sonunda telefon titrer'):'')+'</section>'+
   '<section><h3>Ekran</h3>'+sw1('tv','Tüplü ekran efekti','Eski televizyon çizgileri')+'</section>'+
   '<div class="row ctr"><button type="button" class="btn" data-act="reset">↺ Varsayılana dön</button></div><p class="note">Adın, skorların, favorilerin ve oyun sıran değişmez.</p>'+
+  fbSection()+
   rstSection()+
   (pname()?'<section class="danger"><h3>Sıralamadan silinme</h3><p>Adın ve online skorların sıralamadan kalıcı olarak silinir.</p><button type="button" class="btn red" data-act="del">🗑️ Beni sıralamadan sil</button></section>':'')+
   '<section class="vers"><h3>Sürüm '+APP_VERSION+'</h3><div class="row ctr"><button type="button" class="btn" data-act="news">📋 Yenilikler</button><button type="button" class="btn'+(VC.found?' pri':'')+'" data-act="upd">'+(VC.found?'⬇️ '+VC.found+' sürümüne güncelle':'🔄 Güncelleme denetle')+'</button></div></section>'+
@@ -2799,7 +2844,7 @@ function admNotify(){return lsGet('adm-notify')!=='0'}
 function admNotifyHtml(){return '<div class="admnote"><label class="chk"><input type="checkbox" id="admNotifyAll"'+(admNotify()?' checked':'')+'> 🔔 Oyuncuya bildirim gönder</label><small>İşaretliyse silme ve düzenlemelerde oyuncunun ekranında uyarı çıkar. Onay penceresinde her işlem için ayrıca değiştirebilirsin.</small></div>'}
 function admList(){
   ADM.cur=null;ADM.req++;
-  $('#admBody').innerHTML=admNotifyHtml()+'<p class="note">'+ADM.list.length+' oyuncu. Skorlarını görmek, düzenlemek ve silmek için birine dokun.</p><input class="search" id="admQ" type="search" placeholder="Oyuncu ara…" aria-label="Oyuncu ara"><div id="admRows"></div>';
+  $('#admBody').innerHTML=admNotifyHtml()+'<div class="row ctr" style="margin:0 0 10px"><button type="button" class="btn" data-adm="teams">🛡️ Takımlar</button> <button type="button" class="btn" data-adm="fb">💬 Geri bildirim</button></div><p class="note">'+ADM.list.length+' oyuncu. Skorlarını görmek, düzenlemek ve silmek için birine dokun.</p><input class="search" id="admQ" type="search" placeholder="Oyuncu ara…" aria-label="Oyuncu ara"><div id="admRows"></div>';
   $('#admQ').value=ADM.q;admRows();
 }
 function admRows(){
@@ -2818,9 +2863,12 @@ function admPlayer(id){
 }
 $('#admBody').onclick=function(e){
   var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tadm)return admTeamAct(b);
   if(b.dataset.p)return admPlayer(b.dataset.p);
   var a=b.dataset.adm;if(!a)return;
   if(a==='back')return admList();
+  if(a==='teams')return admTeamsOpen();
+  if(a==='fb')return admFbOpen();
   admAsk(a,b.dataset.g||null,+b.dataset.v||0);
 };
 $('#admBody').oninput=function(e){if(e.target.id==='admQ'){ADM.q=e.target.value;admRows()}};
@@ -2893,6 +2941,442 @@ $('#admIn').onkeydown=function(e){if(e.key==='Enter')admGo()};
 $('#admClose').onclick=admClose;
 $('#noteOk').onclick=function(){$('#noteDlg').hidden=true};
 
+/* ================= TAKIMLAR & HAFTALIK LİG (v1.8) =================
+   Hamam Böceği'nin takım + lig sisteminin Piksel Arena uyarlaması.
+   Veri sunucuda arcade_team_* fonksiyonlarında tutulur (piksel-arena-takim-lig.sql).
+   Kimlik: arcade_* ile aynı, cihazdaki gizli anahtar (p_secret). Yönetici işlemleri p_pass ile. */
+var TM_EMO=['🏅','🦁','🐝','🐺','🦅','🐉','🔥','⭐','🚀','🍀','💎','👑'];
+var TM={stack:[],cur:null,detail:null,lgView:null,league:null,my:null,list:[],myIds:[],pending:0,prev:false,q:'',tok:0,champs:[]};
+var TM_TITLE={hub:'🛡️ Takımlar & Lig',league:'🏁 Haftalık Lig',teams:'🛡️ Takımlar',mine:'⭐ Takımım'};
+var TM_SEEN_KEY='tm-pend';
+var TM_NAME_RE=/^[A-Za-zÇĞİÖŞÜçğıöşü0-9_ ]+$/;
+var TM_IN_CB=null,TM_CF_CB=null;
+
+/* takım ve oyuncu adı benzerlik anahtarı: büyük/küçük harf, Türkçe harf farkı ve boşluk yok sayılır (sunucudaki arcade_team_key ile aynı) */
+function tmKey(n){
+  var k=String(n).replace(/İ/g,'i').toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z]/g,'');
+  return k||String(n).toLowerCase().replace(/\s+/g,'');
+}
+function tmCleanName(v){return String(v||'').trim().replace(/\s+/g,' ')}
+function tmNameErr(n){
+  if(n.length<2||n.length>20||!TM_NAME_RE.test(n))return 'Takım adı 2–20 karakter; harf, rakam, boşluk ve _ kullanabilirsin';
+  if(badName(n))return 'Bu takım adı uygun değil';
+  return null;
+}
+/* sunucu çağrısı: hata mesajı sunucudan gelir ve kullanıcıya olduğu gibi gösterilir */
+function tmRpc(fn,args){
+  var ctl=window.AbortController?new AbortController():null,tm=ctl&&setTimeout(function(){ctl.abort()},10000);
+  return fetch(LB_CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl&&ctl.signal,headers:apiHeaders(LB_CFG.key),body:JSON.stringify(args||{})})
+    .then(function(r){clearTimeout(tm);return r.text().then(function(t){
+      var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){var e=new Error((j&&j.message)||(r.status===404?'Takım bölümü henüz kurulmadı (takım SQL dosyası çalıştırılmalı).':'Sunucu hatası ('+r.status+')'));e.setup=r.status===404;throw e}
+      return j})},function(){clearTimeout(tm);throw new Error('Sunucuya ulaşılamadı. İnternetini kontrol et.')});
+}
+/* oyuncu işlemleri: cihazdaki anahtarı ekler */
+function tmCall(fn,args){args=args||{};args.p_secret=secret();return tmRpc(fn,args)}
+function tmOnline(){return navigator.onLine!==false}
+function tmRank(i){return i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}
+function tmEmo(o){return TM_EMO[(o&&o.emo)||0]||'🏅'}
+function tmNameHtml(o){
+  return '<span>'+esc(tmEmo(o)+' '+o.name)+'</span>'+(o.titles?' <small class="tm-champ">🏆×'+o.titles+'</small>':'');
+}
+function tmRowHtml(id,left,nameHtml,right,me){
+  return '<li class="tm-row'+(me?' me':'')+'" data-act="team" data-id="'+id+'"><span class="tm-rk">'+left+'</span><b>'+nameHtml+'</b><span class="tm-pt">'+right+'</span></li>';
+}
+function tmPrevIso(w){return new Date(new Date(w).getTime()-7*864e5).toISOString()}
+
+/* ---------- ekran yöneticisi (geri tuşlu) ---------- */
+function tmBase(){
+  return Promise.all([tmCall('arcade_team_league',{}),tmCall('arcade_team_my',{}),tmCall('arcade_team_list',{})]).then(function(a){
+    TM.league=a[0];TM.my=a[1];TM.list=a[2]||[];
+    TM.myIds=(TM.my.teams||[]).map(function(t){return t.id});
+    TM.pending=TM.my.pending||0;
+  });
+}
+function tmGo(v,arg,back){
+  if(!back&&TM.cur)TM.stack.push(TM.cur);
+  TM.cur={v:v,a:arg};
+  $('#tmBack').hidden=!TM.stack.length;
+  $('#tmT').textContent=TM_TITLE[v]||'Takım';
+  var tok=++TM.tok;
+  $('#tmBody').innerHTML='<p class="note">Yükleniyor…</p>';
+  tmBase().then(function(){
+    if(tok!==TM.tok)return;
+    if(v==='league'){
+      return Promise.all([
+        tmCall('arcade_team_league',{p_week:TM.prev?tmPrevIso(TM.league.week):null}),
+        tmCall('arcade_team_champions',{})
+      ]).then(function(a){
+        if(tok!==TM.tok)return;TM.lgView=a[0];TM.champs=a[1]||[];tmRenderView();
+      });
+    }
+    if(v==='detail'){
+      return tmCall('arcade_team_detail',{p_team:arg}).then(function(d){
+        if(tok!==TM.tok)return;TM.detail=d;tmRenderView();
+      });
+    }
+    tmRenderView();
+  }).catch(function(e){
+    if(tok===TM.tok)$('#tmBody').innerHTML='<p class="warn">❌ '+esc(e.message)+'</p>';
+  });
+}
+function tmRenderView(){
+  var v=TM.cur.v;
+  if(v==='hub')$('#tmBody').innerHTML=tmHubHtml();
+  else if(v==='league')$('#tmBody').innerHTML=tmLeagueHtml();
+  else if(v==='teams')tmTeamsView();
+  else if(v==='mine')$('#tmBody').innerHTML=tmMineHtml();
+  else if(v==='detail')tmDetailRender();
+}
+function tmAct(fn,args,ok,after){
+  tmCall(fn,args).then(function(){
+    if(ok)toast(ok);
+    if(after)after();else tmGo(TM.cur.v,TM.cur.a,true);
+  }).catch(function(e){toast('❌ '+e.message)});
+}
+
+/* ---------- ana ekran: lig, takımlar, takımım ---------- */
+function tmHubHtml(){
+  var L=TM.league||{},top=(L.rows||[])[0],mine=(TM.my&&TM.my.teams)||[];
+  var lg=top&&top.pts>0?'Lider: '+esc(tmEmo(top)+' '+top.name)+' ('+top.pts+' puan)':'Henüz puan yok';
+  var tm=TM.list.length+' takım · kuruluş sırasına göre';
+  var my=mine.length?mine.map(function(t){return esc(tmEmo(t)+' '+t.name)}).join(' · '):'Bir takıma üye değilsin';
+  var badge=TM.pending?'<span class="tm-badge">'+TM.pending+' istek</span>':'';
+  return '<div class="tm-grid">'+
+    '<button type="button" class="tm-box" data-act="go" data-v="league"><b>🏁 Lig</b><small>'+lg+'</small></button>'+
+    '<button type="button" class="tm-box" data-act="go" data-v="teams"><b>🛡️ Takımlar</b><small>'+tm+'</small></button>'+
+    '<button type="button" class="tm-box tm-wide" data-act="go" data-v="mine"><b>⭐ Takımım</b>'+badge+'<small>'+my+'</small></button>'+
+    '</div>'+
+    '<p class="note tm-foot">'+(L.live?'🔴 Canlı lig · sonuç cumartesi 12.00\'da açıklanır':'🏁 Son sonuçlar açıklandı · yeni lig pazartesi 08.00\'de başlar')+'</p>';
+}
+
+/* ---------- lig: haftalık sıralama + şampiyonluk geçmişi ---------- */
+function tmLeagueHtml(){
+  var L=TM.lgView||{},rows=L.rows||[],C=TM.champs||[];
+  var h='<div class="row tm-toggle"><button type="button" class="btn'+(TM.prev?'':' pri')+'" data-act="lgcur">Bu hafta</button><button type="button" class="btn'+(TM.prev?' pri':'')+'" data-act="lgprev">Geçen hafta</button></div>'+
+    '<p class="note tm-status">'+(L.live&&!TM.prev?'🔴 Canlı · sonuç cumartesi 12.00\'da':'🏁 Sonuç açıklandı')+'</p>';
+  h+=rows.length
+    ?'<ul class="tm-list">'+rows.map(function(r,i){return tmRowHtml(r.id,tmRank(i),tmNameHtml(r),r.pts+' puan',TM.myIds.indexOf(r.id)>=0)}).join('')+'</ul>'
+    :'<p class="note">Bu haftada henüz puan yok.</p>';
+  h+='<h4 class="tm-sec">🏆 Şampiyonluk geçmişi</h4>';
+  h+=C.length
+    ?'<ul class="tm-list">'+C.map(function(c){
+        var d=new Date(c.week_start).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+        return '<li class="tm-row" data-act="team" data-id="'+(c.team_id||'')+'"><span class="tm-rk">📅</span><b><span class="note tm-date">'+d+'</span>'+esc(tmEmo(c)+' '+c.name)+'</b><span class="tm-pt">'+c.pts+' puan</span></li>';
+      }).join('')+'</ul>'
+    :'<p class="note">Henüz kayıtlı şampiyon yok. İlk birinci, bu haftanın lig sonucu açıklandığında kaydedilecek.</p>';
+  return h;
+}
+
+/* ---------- takımlar: kurma + ad ile arama (kuruluş sırasına göre) ---------- */
+function tmTeamsView(){
+  $('#tmBody').innerHTML=
+    '<button type="button" class="btn pri tm-full" data-act="create">➕ Takım kur</button>'+
+    '<div id="tmCreateBox" hidden class="row tm-create"><input type="text" id="tmNewName" maxlength="20" placeholder="Takım adı"><button type="button" class="btn pri" data-act="docreate">Kur</button></div>'+
+    '<input type="search" class="search" id="tmQ" maxlength="20" placeholder="Takım adı yaz… (ör. a)" value="'+esc(TM.q)+'">'+
+    '<ul class="tm-list" id="tmList"></ul>';
+  tmFilterTeams();
+}
+function tmFilterTeams(){
+  var inp=$('#tmQ');if(!inp)return;
+  TM.q=inp.value||'';
+  var q=tmKey(TM.q.trim());
+  var list=TM.list.filter(function(t){return !q||t.nkey.indexOf(q)===0});
+  $('#tmList').innerHTML=list.map(function(t){return tmRowHtml(t.id,'',tmNameHtml(t),t.members+' 👥',TM.myIds.indexOf(t.id)>=0)}).join('')||
+    '<li class="note tm-empty">Eşleşen takım yok.</li>';
+}
+function tmCreateDo(){
+  var n=tmCleanName(($('#tmNewName')||{}).value);
+  var err=tmNameErr(n);if(err){toast(err);return}
+  tmCall('arcade_team_create',{p_name:n}).then(function(j){
+    toast('🎉 Takım kuruldu: '+n);tmGo('detail',j.id);
+  }).catch(function(e){toast('❌ '+e.message)});
+}
+
+/* ---------- takımım: üye olduğum takımlar (en fazla 2) ---------- */
+function tmMineHtml(){
+  var T=(TM.my&&TM.my.teams)||[];
+  var list=T.length
+    ?'<ul class="tm-list">'+T.map(function(t){return tmRowHtml(t.id,t.owner?'👑':'',tmNameHtml(t),t.pts+' puan · '+t.members+' 👥',true)}).join('')+'</ul>'
+    :'<p class="note">Bir takıma üye değilsin. Takımlar kısmından bir takım bulup katılma isteği gönderebilirsin.</p>';
+  var pend=TM.pending?'<p class="note tm-foot">📨 Kurucu olduğun takımlarda '+TM.pending+' bekleyen istek var.</p>':'';
+  return '<p class="note tm-count">'+T.length+' / 2 takım</p>'+list+pend+
+    (T.length<2?'<button type="button" class="btn tm-full" data-act="go" data-v="teams">🔎 Takım bul</button>':'');
+}
+
+/* ---------- takım penceresi ---------- */
+function tmDetailRender(){
+  var d=TM.detail;if(!d)return;
+  var T=d.team,mem=d.members||[],own=T.owner,h='';
+  $('#tmT').textContent=tmEmo(T)+' '+T.name;
+  h+='<div class="tm-head"><div class="tm-title">'+esc(tmEmo(T)+' '+T.name)+(T.titles?' <small class="tm-champ">🏆×'+T.titles+'</small>':'')+'</div>'+
+     '<div class="note">👑 '+esc(T.owner_name||'?')+' · '+mem.length+' üye · takım puanı <b>'+(T.total||0)+'</b></div></div>';
+  h+='<ol class="tm-list tm-members">'+mem.map(function(m,i){
+    return '<li class="tm-row'+(m.me?' me':'')+'"><span class="tm-rk">'+tmRank(i)+'</span><b>'+esc(m.name)+(m.is_owner?' 👑':'')+'</b><span class="tm-pt">'+m.pts+'</span>'+
+      (own&&!m.is_owner?'<button type="button" class="btn red tm-kick" data-act="kick" data-u="'+m.uid+'" data-n="'+esc(m.name)+'">Çıkar</button>':'')+'</li>';
+  }).join('')+'</ol>';
+
+  if(!T.is_member&&!own){
+    if(T.requested)h+='<button type="button" class="btn tm-full" disabled>📨 İstek gönderildi</button>';
+    else if(T.my_count>=2)h+='<p class="note">Zaten 2 takımda üyesin. Yeni takıma katılmak için birinden ayrılmalısın.</p>';
+    else h+='<button type="button" class="btn pri tm-full" data-act="join">📨 Katılma isteği gönder</button>';
+  }
+  if(T.is_member&&!own)h+='<button type="button" class="btn red tm-full" data-act="leave">🚪 Takımdan ayrıl</button>';
+
+  if(own){
+    var rq=d.requests||[];
+    h+='<h4 class="tm-sec">🎨 Takım amblemi</h4><div class="tm-emo">'+
+      TM_EMO.map(function(e,i){return '<button type="button" class="tm-emo-b'+(i===(T.emo||0)?' on':'')+'" data-act="emo" data-e="'+i+'">'+e+'</button>'}).join('')+'</div>';
+    h+='<h4 class="tm-sec">📨 Katılma istekleri ('+rq.length+')</h4>'+
+      (rq.map(function(r){return '<div class="tm-row"><b>'+esc(r.name)+'</b>'+
+        '<button type="button" class="btn pri tm-mini" data-act="accept" data-u="'+r.uid+'">Kabul</button> '+
+        '<button type="button" class="btn red tm-mini" data-act="reject" data-u="'+r.uid+'">Reddet</button></div>'}).join('')||'<p class="note">Bekleyen istek yok.</p>');
+    h+='<h4 class="tm-sec">👥 Üye ekle</h4>'+
+      '<div class="row"><input type="text" id="tmAddIn" maxlength="16" placeholder="Oyuncu adının başını yaz…" class="tm-input"><button type="button" class="btn" data-act="plist">📋 Liste</button></div>'+
+      '<ul class="tm-list tm-res" id="tmAddRes"></ul>';
+    h+='<h4 class="tm-sec">✏️ Takım adını değiştir</h4>'+
+      '<div class="row"><input type="text" id="tmRenIn" maxlength="20" value="'+esc(T.name)+'" class="tm-input"><button type="button" class="btn pri" data-act="rename">Kaydet</button></div>';
+    h+='<button type="button" class="btn red tm-full tm-disband" data-act="disband">🗑️ Takımı dağıt</button>';
+  }
+  $('#tmBody').innerHTML=h;
+}
+function tmAddResRender(r,rows,empty){
+  var n=rows.length;
+  r.innerHTML=(n?'<li class="note tm-empty">'+n+' kişi'+(n>=300?' (ilk 300)':'')+' · dokunarak ekle</li>':'')+
+    (rows.map(function(p){return '<li class="tm-row" data-act="add" data-k="'+esc(p.nkey)+'"><b>'+esc(p.name)+'</b><span class="note">➕ ekle</span></li>'}).join('')||'<li class="note tm-empty">'+empty+'</li>');
+}
+function tmPlayerList(tid){
+  var inp=$('#tmAddIn'),res=$('#tmAddRes');if(!res||!tid)return;
+  if(inp)inp.value='';
+  res.innerHTML='<li class="note tm-empty">Yükleniyor…</li>';
+  tmCall('arcade_team_player_list',{p_team:tid}).then(function(rows){
+    var r=$('#tmAddRes');if(r)tmAddResRender(r,rows||[],'Eklenebilecek oyuncu yok.');
+  }).catch(function(e){toast('❌ '+e.message)});
+}
+var tmSugT=0;
+function tmSuggest(){
+  clearTimeout(tmSugT);
+  tmSugT=setTimeout(function(){
+    var inp=$('#tmAddIn');if(!inp||!TM.detail)return;
+    var v=inp.value.trim(),res=$('#tmAddRes');
+    if(!v){res.innerHTML='';return}
+    tmCall('arcade_team_player_suggest',{p_team:TM.detail.team.id,p_q:tmKey(v)}).then(function(rows){
+      var r=$('#tmAddRes');if(r)tmAddResRender(r,rows||[],'Uygun oyuncu yok.');
+    }).catch(function(){});
+  },180);
+}
+function tmRename(tid){
+  var n=tmCleanName(($('#tmRenIn')||{}).value);
+  var err=tmNameErr(n);if(err){toast(err);return}
+  tmAct('arcade_team_rename',{p_team:tid,p_name:n},'✏️ Takım adı değişti: '+n);
+}
+
+/* ---------- lider için yeni katılma isteği bildirimi (uygulama açıkken kontrol) ---------- */
+function tmWatchPending(){
+  if(!tmOnline()||!pname())return;
+  tmCall('arcade_team_my',{}).then(function(j){
+    var n=j.pending||0,seen=+(lsGet(TM_SEEN_KEY)||0);
+    if(n>seen){
+      var msg='Takımında '+(n-seen)+' yeni katılma isteği var';
+      toast('📨 '+msg);
+      try{if('Notification' in window&&Notification.permission==='granted')new Notification('Yeni katılma isteği',{body:msg})}catch(e){}
+    }
+    lsSet(TM_SEEN_KEY,String(n));
+  }).catch(function(){});
+}
+
+/* ---------- pencere açma/kapama, onay pencereleri ---------- */
+function tmOpen(){
+  if(!pname()){nameAsk();return}
+  if(!tmOnline()){toast('Takımlar ve lig için internet gerekiyor');return}
+  TM.stack=[];TM.cur=null;TM.q='';TM.prev=false;
+  if($('#teamSheet').hidden){try{history.pushState({t:1},'')}catch(e){}}
+  $('#teamSheet').hidden=false;$('#teamSheet').scrollTop=0;
+  $('#tmBody').innerHTML='<p class="note">Yükleniyor…</p>';$('#tmBack').hidden=true;
+  (lsGet('reg')===pname()?Promise.resolve():syncNow()).then(function(){tmGo('hub',null,true)}).catch(function(e){
+    $('#tmBody').innerHTML='<p class="warn">❌ '+esc(e.message)+'</p>';
+  });
+}
+function tmClose(fromBack){
+  if($('#teamSheet').hidden)return;
+  if(fromBack!==true)popBack('t');
+  $('#teamSheet').hidden=true;TM.stack=[];TM.cur=null;tmDlgHide();lgBanner();
+}
+function tmDlgHide(){$('#tmInDlg').hidden=true;$('#tmCfmDlg').hidden=true;TM_IN_CB=null;TM_CF_CB=null}
+/* metin penceresi: cb hata metni döndürürse pencere açık kalır */
+function tmAsk(title,text,val,cb){
+  $('#tmInT').textContent=title;$('#tmInP').textContent=text;$('#tmInV').value=val||'';$('#tmInErr').textContent='';
+  TM_IN_CB=cb;$('#tmInDlg').hidden=false;setTimeout(function(){$('#tmInV').focus()},100);
+}
+function tmAskGo(){
+  if(!TM_IN_CB)return;
+  var err=TM_IN_CB(tmCleanName($('#tmInV').value));
+  if(err){$('#tmInErr').textContent=err;return}
+  TM_IN_CB=null;$('#tmInDlg').hidden=true;
+}
+function tmConfirm(title,text,yes,cb){
+  $('#tmCfT').textContent=title;$('#tmCfP').textContent=text;$('#tmCfYes').textContent=yes||'Evet';
+  TM_CF_CB=cb;$('#tmCfmDlg').hidden=false;setTimeout(function(){$('#tmCfNo').focus()},100);
+}
+$('#hTeams').onclick=tmOpen;
+$('#tmClose').onclick=function(){tmClose()};
+$('#tmBack').onclick=function(){var p=TM.stack.pop();if(p)tmGo(p.v,p.a,true)};
+$('#tmInNo').onclick=function(){$('#tmInDlg').hidden=true;TM_IN_CB=null};
+$('#tmInYes').onclick=tmAskGo;
+$('#tmInV').onkeydown=function(e){if(e.key==='Enter')tmAskGo()};
+$('#tmCfNo').onclick=function(){$('#tmCfmDlg').hidden=true;TM_CF_CB=null};
+$('#tmCfYes').onclick=function(){var cb=TM_CF_CB;TM_CF_CB=null;$('#tmCfmDlg').hidden=true;if(cb)cb()};
+$('#tmBody').oninput=function(e){
+  if(e.target.id==='tmQ')tmFilterTeams();
+  else if(e.target.id==='tmAddIn')tmSuggest();
+};
+$('#tmBody').onclick=function(e){
+  var b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  var a=b.dataset.act,tid=TM.detail&&TM.detail.team?TM.detail.team.id:null;
+  if(a==='go')tmGo(b.dataset.v);
+  else if(a==='team'){if(b.dataset.id)tmGo('detail',+b.dataset.id)}
+  else if(a==='create'){var bx=$('#tmCreateBox');bx.hidden=!bx.hidden;if(!bx.hidden)$('#tmNewName').focus()}
+  else if(a==='docreate')tmCreateDo();
+  else if(a==='lgcur'||a==='lgprev'){TM.prev=a==='lgprev';tmGo(TM.cur.v,TM.cur.a,true)}
+  else if(a==='join')tmAct('arcade_team_request',{p_team:tid},'📨 Katılma isteği gönderildi');
+  else if(a==='leave')tmConfirm('Takımdan ayrılmak istiyor musun?','Bu takımdaki yerin bırakılır.','Evet, ayrıl',function(){tmAct('arcade_team_leave',{p_team:tid},'Takımdan ayrıldın')});
+  else if(a==='accept')tmAct('arcade_team_answer',{p_team:tid,p_uid:+b.dataset.u,p_accept:true},'✅ Üye kabul edildi');
+  else if(a==='reject')tmAct('arcade_team_answer',{p_team:tid,p_uid:+b.dataset.u,p_accept:false},'İstek reddedildi');
+  else if(a==='kick')tmConfirm('Üye çıkarılsın mı?',b.dataset.n+' takımdan çıkarılacak.','Evet, çıkar',function(){tmAct('arcade_team_kick',{p_team:tid,p_uid:+b.dataset.u},'👋 Üye çıkarıldı')});
+  else if(a==='plist')tmPlayerList(tid);
+  else if(a==='add')tmAct('arcade_team_add',{p_team:tid,p_key:b.dataset.k},'➕ Üye eklendi');
+  else if(a==='emo')tmAct('arcade_team_set_emoji',{p_team:tid,p_emo:+b.dataset.e},'🎨 Amblem güncellendi');
+  else if(a==='rename')tmRename(tid);
+  else if(a==='disband')tmConfirm('Takım dağıtılsın mı?','Tüm üyeler takımdan çıkar. Bu işlem geri alınamaz.','Evet, dağıt',function(){
+    tmAct('arcade_team_disband',{p_team:tid},'🗑️ Takım dağıtıldı',function(){TM.stack=[];tmGo('hub',null,true)});
+  });
+};
+
+/* ana ekrandaki lig şeridi: canlı lider ya da son açıklanan birinci */
+function lgBanner(){
+  var box=$('#leagueBanner');if(!box)return;
+  if(!tmOnline()||!pname()){box.innerHTML='';return}
+  tmCall('arcade_team_league',{}).then(function(cur){
+    return tmCall('arcade_team_league',{p_week:tmPrevIso(cur.week)}).then(function(prev){
+      var top=(cur.rows||[])[0],pw=(prev.rows||[])[0];
+      var topOk=!!top&&top.pts>0,pwOk=!!pw&&pw.pts>0,html;
+      if(!cur.live){
+        html=topOk?'🏆 <b>Bu haftanın birincisi: '+esc(tmEmo(top)+' '+top.name)+'</b> 🎉 Tebrikler!':'🏆 Bu hafta henüz birinci yok.';
+      }else{
+        html='🔴 Canlı lig: '+(topOk?'lider <b>'+esc(tmEmo(top)+' '+top.name)+'</b> ('+top.pts+' puan)':'henüz puan yok')+' · sonuç cumartesi 12.00\'da';
+        if(pwOk)html+='<br><small>Geçen hafta birincisi: <b>'+esc(tmEmo(pw)+' '+pw.name)+'</b></small>';
+      }
+      box.innerHTML='<div class="lgban">'+html+'</div>';
+      if(!cur.live&&topOk&&lsGet('tm-lg-seen')!==cur.week){
+        lsSet('tm-lg-seen',cur.week);toast('🏆 Lig sonuçları açıklandı! Birinci: '+top.name);
+      }
+    });
+  }).catch(function(){box.innerHTML=''});
+}
+
+/* ---------- yönetici: takım yönetimi (Yönetici › Takımlar) ---------- */
+function tmAdmCall(fn,args){args=args||{};args.p_pass=ADM.pass;return tmRpc(fn,args)}
+function admTeamsOpen(){
+  ADM.cur=null;var req=++ADM.req;
+  $('#admBody').innerHTML='<button type="button" class="btn" data-adm="back">← Oyuncular</button><h3>🛡️ Takımlar</h3><p class="note" id="admTmCount">Yükleniyor…</p><ul class="admlist" id="admTmRows"></ul>';
+  tmAdmCall('arcade_admin_team_list',{}).then(function(j){
+    if(req!==ADM.req)return;ADM.teams=j.rows||[];admTeamsRender();
+  }).catch(function(e){
+    if(req!==ADM.req)return;
+    $('#admTmCount').textContent='Yüklenemedi';$('#admTmRows').innerHTML='<li class="warn">'+esc(e.message)+'</li>';
+  });
+}
+function admTeamsRender(){
+  var T=ADM.teams||[];
+  $('#admTmCount').textContent='Takımlar ('+T.length+')';
+  $('#admTmRows').innerHTML=T.map(function(t,i){
+    var mem=t.members||[];
+    var names=mem.map(function(m){
+      return esc(m.name)+(m.uid===t.owner_uid?' 👑':' <button type="button" class="btn red tm-x" data-tadm="kick" data-t="'+i+'" data-u="'+m.uid+'" aria-label="'+esc(m.name)+' üyeyi çıkar">✖</button>');
+    }).join(' · ');
+    return '<li class="admrow tm-admrow"><div><b>🛡️ '+esc(t.name)+'</b> <small>· '+mem.length+' üye</small></div>'+
+      '<div class="note tm-names">'+(names||'Üye yok')+'</div>'+
+      '<div class="row"><button type="button" class="btn" data-tadm="rename" data-t="'+i+'">✏️ Ad</button><button type="button" class="btn" data-tadm="add" data-t="'+i+'">➕ Üye ekle</button><button type="button" class="btn red" data-tadm="del" data-t="'+i+'">🗑️ Sil</button></div></li>';
+  }).join('')||'<li class="empty">Takım yok.</li>';
+}
+function admTeamAct(b){
+  var t=(ADM.teams||[])[+b.dataset.t];if(!t)return;
+  var a=b.dataset.tadm;
+  function done(msg){toast(msg);admTeamsOpen()}
+  function fail(e){toast('❌ '+e.message)}
+  if(a==='kick'){
+    tmConfirm('Üye çıkarılsın mı?','Bu oyuncu "'+t.name+'" takımından çıkarılacak.','Evet, çıkar',function(){
+      tmAdmCall('arcade_admin_team_kick',{p_team:t.id,p_uid:+b.dataset.u}).then(function(){done('👋 Üye çıkarıldı')}).catch(fail);
+    });
+  }else if(a==='rename'){
+    tmAsk('Takım adı',t.name+' takımının yeni adı',t.name,function(v){
+      var err=tmNameErr(v);if(err)return err;
+      tmAdmCall('arcade_admin_team_rename',{p_team:t.id,p_name:v}).then(function(){done('✏️ Takım adı güncellendi')}).catch(fail);
+      return null;
+    });
+  }else if(a==='add'){
+    tmAsk('Üye ekle','Kayıtlı bir oyuncunun adını yaz.','',function(v){
+      if(v.length<2)return 'En az 2 karakter';
+      tmAdmCall('arcade_admin_team_add',{p_team:t.id,p_key:tmKey(v)}).then(function(){done('➕ Üye eklendi')}).catch(fail);
+      return null;
+    });
+  }else if(a==='del'){
+    tmConfirm('Takım silinsin mi?','"'+t.name+'" ve tüm üyelikleri kalıcı silinir.','Evet, sil',function(){
+      tmAdmCall('arcade_admin_team_delete',{p_team:t.id}).then(function(){done('🗑️ Takım silindi')}).catch(fail);
+    });
+  }
+}
+
+/* ---------- geri bildirim: oyuncu → yönetici (Ayarlar'da form, Yönetici'de liste) ---------- */
+var FB={s:'',m:''};
+function fbSection(){
+  return '<section><h3>💬 Geri bildirim</h3><p class="note fb-note">Öneri, hata ya da görüşünü yaz; yönetici okuyacak.</p>'+
+    '<label class="lab2" for="fbSubj">Konu</label><input type="text" id="fbSubj" maxlength="80" placeholder="Örn: Yılan oyunu" value="'+esc(FB.s)+'" class="tm-input fb-in">'+
+    '<label class="lab2" for="fbMsg">Mesaj</label><textarea id="fbMsg" maxlength="800" rows="4" placeholder="Mesajın…" class="fb-in">'+esc(FB.m)+'</textarea>'+
+    '<div class="row ctr"><button type="button" class="btn pri" data-act="fbsend">📨 Gönder</button></div><p class="note" id="fbStatus"></p></section>';
+}
+function fbSend(){
+  var s=tmCleanName(($('#fbSubj')||{}).value),m=String(($('#fbMsg')||{}).value||'').trim();
+  function st(t){var el=$('#fbStatus');if(el)el.textContent=t}
+  if(!s){st('Lütfen bir konu yaz.');return}
+  if(m.length<5){st('Mesaj en az 5 karakter olmalı.');return}
+  if(!tmOnline()){st('Göndermek için internet bağlantısı gerekli.');return}
+  st('Gönderiliyor…');
+  tmCall('arcade_feedback_submit',{p_subject:s,p_message:m}).then(function(){
+    FB={s:'',m:''};
+    if($('#fbSubj'))$('#fbSubj').value='';if($('#fbMsg'))$('#fbMsg').value='';
+    st('✅ Teşekkürler, mesajın iletildi.');toast('💬 Mesaj gönderildi');
+  }).catch(function(e){st('❌ '+e.message)});
+}
+$('#setBody').addEventListener('input',function(e){
+  if(e.target.id==='fbSubj')FB.s=e.target.value;else if(e.target.id==='fbMsg')FB.m=e.target.value;
+});
+$('#setBody').addEventListener('click',function(e){if(e.target.closest('[data-act=fbsend]'))fbSend()});
+
+function admFbOpen(){
+  ADM.cur=null;var req=++ADM.req;
+  $('#admBody').innerHTML='<button type="button" class="btn" data-adm="back">← Oyuncular</button><h3>💬 Geri bildirim</h3><p class="note" id="admFbCount">Yükleniyor…</p><ul class="admlist" id="admFbRows"></ul>';
+  tmAdmCall('arcade_admin_feedback_list',{}).then(function(j){
+    if(req!==ADM.req)return;
+    var R=j.rows||[];
+    $('#admFbCount').textContent='Geri bildirimler ('+R.length+')';
+    $('#admFbRows').innerHTML=R.map(function(r){
+      var d=r.created_at?new Date(r.created_at).toLocaleString('tr-TR'):'';
+      return '<li class="admrow tm-admrow"><div><b>💬 '+esc(r.subject)+'</b> <small>· '+esc(r.name||'isimsiz')+' · '+d+'</small></div>'+
+        '<div class="fb-msg">'+esc(r.message)+'</div>'+
+        '<div class="row"><button type="button" class="btn red" data-fbdel="'+r.id+'">🗑️ Sil</button></div></li>';
+    }).join('')||'<li class="empty">Geri bildirim yok.</li>';
+  }).catch(function(e){
+    if(req!==ADM.req)return;
+    $('#admFbCount').textContent='Yüklenemedi';$('#admFbRows').innerHTML='<li class="warn">'+esc(e.message)+'</li>';
+  });
+}
+$('#admBody').addEventListener('click',function(e){
+  var b=e.target.closest('[data-fbdel]');if(!b)return;
+  tmConfirm('Mesaj silinsin mi?','Bu geri bildirim kalıcı olarak silinir.','Evet, sil',function(){
+    tmAdmCall('arcade_admin_feedback_delete',{p_id:+b.dataset.fbdel}).then(function(){toast('🗑️ Mesaj silindi');admFbOpen()}).catch(function(e){toast('❌ '+e.message)});
+  });
+});
 /* ================= TELEFONA UYGULAMA OLARAK YÜKLEME ================= */
 var installEvt=null,installed=false;
 function isApp(){return !!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
@@ -3052,9 +3536,9 @@ $('#ordReset').onclick=function(){
 
 /* ================= SÜRÜM VE YENİLİKLER =================
    HER GÜNCELLEMEDE: APP_VERSION'ı artır ve listenin EN BAŞINA yeni maddeyi ekle (build.py ikisinin aynı olduğunu denetler). */
-var APP_VERSION='1.7';
+var APP_VERSION='1.8';
 var CHANGELOG=[
- ['1.7',['Ana ekrandaki oyunların yerini “↕️ Yerleri değiştir” ile istediğin gibi düzenleyebilirsin.','Tüplü ekran efekti artık kapalı geliyor; istersen Ayarlar’dan açabilirsin.']],
+ ['1.8',['💬 Geri bildirim: Ayarlar’dan yöneticiye konu ve mesaj gönderebilirsin; yönetici bunları Yönetici ekranından okuyup silebilir.','🛡️ Takımlar & Lig eklendi: takım kur, takıma katılma isteği gönder (en fazla 2 takım).','🏁 Her pazartesi 08.00’de yeni haftalık lig başlar; cumartesi 12.00’de birinci takım açıklanır ve şampiyonluk geçmişine yazılır.','🎨 Takım kurucusu amblem seçebilir, üyeleri onaylayıp çıkarabilir, takım adını değiştirebilir.','🔎 Takım ararken harf yazdıkça o harfle başlayan takımlar listelenir.','🔐 Yönetici takımları, üyelerini ve takım adlarını yönetebiliyor; takım silebiliyor.']], ['1.7',['Ana ekrandaki oyunların yerini “↕️ Yerleri değiştir” ile istediğin gibi düzenleyebilirsin.','Tüplü ekran efekti artık kapalı geliyor; istersen Ayarlar’dan açabilirsin.']],
  ['1.6',['Sürüm numarası ve bu “Yenilikler” penceresi eklendi.','Yeni sürüm çıkınca uygulama haber veriyor; tek dokunuşla güncelleniyor.']],
  ['1.5',['Telefona uygulama olarak yükleme ve ilk girişte kurulum ekranı.','Oyunlar internetsiz de açılıyor.']],
  ['1.4',['Yönetici bölümü: şifreyle skor ve oyuncu silme.']],
@@ -3175,11 +3659,11 @@ $('#hSound').onclick=toggleSound;$('#gSound').onclick=toggleSound;
 $('#gClose').onclick=function(){hideGame();popBack('g')};
 /* geri tuşu yalnız üstteki küçük pencereyi kapatınca, alttaki ekranın geçmiş kaydı geri konur */
 function rePush(){var k=!$('#verDlg').hidden?'v':!$('#admin').hidden?'a':!$('#board').hidden?'b':!$('#settings').hidden?'s':!$('#gameOv').hidden?'g':EDIT?'o':'';if(k){var st={};st[k]=1;try{history.pushState(st,'')}catch(e){}}}
-window.addEventListener('popstate',function(){if(skipPop>0){skipPop--;return}if(!$('#verDlg').hidden&&$('#noteDlg').hidden){verClose(true);return}if(!$('#instDlg').hidden){instClose(true);return}if(!$('#board').hidden)boardClose(true);else if(!$('#noteDlg').hidden){$('#noteDlg').hidden=true;rePush()}else if(!$('#admDlg').hidden){admDlgClose();rePush()}else if(!$('#admin').hidden){if(ADM.busy)rePush();else admClose(true)}else if(!$('#rstDlg').hidden){rstClose();try{history.pushState({s:1},'')}catch(e){}}else if(!$('#delDlg').hidden){delClose();try{history.pushState({s:1},'')}catch(e){}}else if(!$('#settings').hidden)setClose(true);else if(!$('#gameOv').hidden)hideGame();else if(EDIT)editEnd(true)});
-document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!$('#nameDlg').hidden)return;if(!$('#verDlg').hidden&&$('#noteDlg').hidden){verClose();return}if(!$('#instDlg').hidden){instClose();return}if(!$('#welcome').hidden){welcomeClose();return}if(!$('#board').hidden)boardClose();else if(!$('#noteDlg').hidden)$('#noteDlg').hidden=true;else if(!$('#admDlg').hidden)admDlgClose();else if(!$('#admin').hidden)admClose();else if(!$('#rstDlg').hidden)rstClose();else if(!$('#delDlg').hidden)delClose();else if(!$('#settings').hidden)setClose();else if(!$('#gameOv').hidden)$('#gClose').click();else if(EDIT)editEnd()});
+window.addEventListener('popstate',function(){if(skipPop>0){skipPop--;return}if(!$('#teamSheet').hidden&&(!$('#tmInDlg').hidden||!$('#tmCfmDlg').hidden)){tmDlgHide();try{history.pushState({t:1},'')}catch(e){}return}if(!$('#teamSheet').hidden){tmClose(true);return}if(!$('#verDlg').hidden&&$('#noteDlg').hidden){verClose(true);return}if(!$('#instDlg').hidden){instClose(true);return}if(!$('#board').hidden)boardClose(true);else if(!$('#noteDlg').hidden){$('#noteDlg').hidden=true;rePush()}else if(!$('#admDlg').hidden){admDlgClose();rePush()}else if(!$('#admin').hidden){if(ADM.busy)rePush();else admClose(true)}else if(!$('#rstDlg').hidden){rstClose();try{history.pushState({s:1},'')}catch(e){}}else if(!$('#delDlg').hidden){delClose();try{history.pushState({s:1},'')}catch(e){}}else if(!$('#settings').hidden)setClose(true);else if(!$('#gameOv').hidden)hideGame();else if(EDIT)editEnd(true)});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!$('#nameDlg').hidden)return;if(!$('#verDlg').hidden&&$('#noteDlg').hidden){verClose();return}if(!$('#instDlg').hidden){instClose();return}if(!$('#welcome').hidden){welcomeClose();return}if(!$('#tmCfmDlg').hidden){tmDlgHide();return}if(!$('#tmInDlg').hidden){tmDlgHide();return}if(!$('#teamSheet').hidden){tmClose();return}if(!$('#board').hidden)boardClose();else if(!$('#noteDlg').hidden)$('#noteDlg').hidden=true;else if(!$('#admDlg').hidden)admDlgClose();else if(!$('#admin').hidden)admClose();else if(!$('#rstDlg').hidden)rstClose();else if(!$('#delDlg').hidden)delClose();else if(!$('#settings').hidden)setClose();else if(!$('#gameOv').hidden)$('#gClose').click();else if(EDIT)editEnd()});
 document.addEventListener('pointerdown',function once(){unlockAudio();document.removeEventListener('pointerdown',once)});
 $('#bSel').innerHTML=GAMES.map(function(g){return '<option value="'+g.id+'">'+g.ic+' '+g.t+'</option>'}).join('');
-applySettings();cat=CATS.some(function(c){return c[0]===pref('startcat')})?pref('startcat'):'all';syncName();renderHub();
+applySettings();cat=CATS.some(function(c){return c[0]===pref('startcat')})?pref('startcat'):'all';syncName();renderHub();lgBanner();setInterval(lgBanner,5*60*1000);setTimeout(tmWatchPending,8000);setInterval(tmWatchPending,5*60*1000);
 if(welcomeNeeded())welcomeOpen();
 if(pname())queueSync();else if(lsGet('optout')!=='1'&&$('#welcome').hidden)nameAsk();
 verStart();
