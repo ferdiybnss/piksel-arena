@@ -2991,7 +2991,13 @@ function tmBase(){
     TM.league=a[0];TM.my=a[1];TM.list=a[2]||[];
     TM.myIds=(TM.my.teams||[]).map(function(t){return t.id});
     TM.pending=TM.my.pending||0;
+    tmBadge();
   });
+}
+function tmBadge(){
+  var hb=$('#hTeams');if(!hb||!TM.my)return;
+  var tot=(TM.my.invites||[]).length+(TM.my.notes_unread||0)+(TM.my.pending||0);
+  hb.textContent='🛡️ Takımlar'+(tot?' ('+tot+')':'');
 }
 function tmGo(v,arg,back){
   if(!back&&TM.cur)TM.stack.push(TM.cur);
@@ -3100,7 +3106,16 @@ function tmMineHtml(){
     ?'<ul class="tm-list">'+T.map(function(t){return tmRowHtml(t.id,t.owner?'👑':'',tmNameHtml(t),t.pts+' puan · '+t.members+' 👥',true)}).join('')+'</ul>'
     :'<p class="note">Bir takıma üye değilsin. Takımlar kısmından bir takım bulup katılma isteği gönderebilirsin.</p>';
   var pend=TM.pending?'<p class="note tm-foot">📨 Kurucu olduğun takımlarda '+TM.pending+' bekleyen istek var.</p>':'';
-  return '<p class="note tm-count">'+T.length+' / 2 takım</p>'+list+pend+
+  var inv=(TM.my&&TM.my.invites)||[],nots=(TM.my&&TM.my.notes)||[];
+  var invHtml=inv.length?'<div class="tm-sec">📩 Takım davetleri</div><ul class="tm-list">'+inv.map(function(v){
+    return '<li class="tm-row"><b>'+esc(tmEmo(v)+' '+v.name)+'<br><small class="note">Kurucu: '+esc(v.owner_name||'?')+'</small></b>'+
+      '<button type="button" class="btn pri tm-mini" data-act="inv-yes" data-t="'+v.team_id+'">Kabul et</button>'+
+      '<button type="button" class="btn tm-mini" data-act="inv-no" data-t="'+v.team_id+'">Reddet</button></li>'}).join('')+'</ul>':'';
+  var notHtml=nots.length?'<div class="tm-sec">🔔 Bildirimler</div><ul class="tm-list">'+nots.map(function(n){
+    var d=n.created_at?new Date(n.created_at).toLocaleString('tr-TR'):'';
+    return '<li class="tm-row"><b>'+esc(n.body)+'<br><small class="note">'+esc(d)+'</small></b></li>'}).join('')+
+    '</ul><button type="button" class="btn tm-full" data-act="notes-seen">✔️ Okundu say</button>':'';
+  return '<p class="note tm-count">'+T.length+' / 2 takım</p>'+invHtml+notHtml+list+pend+
     (T.length<2?'<button type="button" class="btn tm-full" data-act="go" data-v="teams">🔎 Takım bul</button>':'');
 }
 
@@ -3142,8 +3157,8 @@ function tmDetailRender(){
 }
 function tmAddResRender(r,rows,empty){
   var n=rows.length;
-  r.innerHTML=(n?'<li class="note tm-empty">'+n+' kişi'+(n>=300?' (ilk 300)':'')+' · dokunarak ekle</li>':'')+
-    (rows.map(function(p){return '<li class="tm-row" data-act="add" data-k="'+esc(p.nkey)+'"><b>'+esc(p.name)+'</b><span class="note">➕ ekle</span></li>'}).join('')||'<li class="note tm-empty">'+empty+'</li>');
+  r.innerHTML=(n?'<li class="note tm-empty">'+n+' kişi'+(n>=300?' (ilk 300)':'')+' · dokunarak davet et</li>':'')+
+    (rows.map(function(p){return '<li class="tm-row" data-act="add" data-k="'+esc(p.nkey)+'"><b>'+esc(p.name)+'</b><span class="note">📨 davet et</span></li>'}).join('')||'<li class="note tm-empty">'+empty+'</li>');
 }
 function tmPlayerList(tid){
   var inp=$('#tmAddIn'),res=$('#tmAddRes');if(!res||!tid)return;
@@ -3182,6 +3197,13 @@ function tmWatchPending(){
       try{if('Notification' in window&&Notification.permission==='granted')new Notification('Yeni katılma isteği',{body:msg})}catch(e){}
     }
     lsSet(TM_SEEN_KEY,String(n));
+    var inv=(j.invites||[]).length,nu=j.notes_unread||0;
+    var seenI=+(lsGet('tm-inv')||0),seenN=+(lsGet('tm-note')||0);
+    if(inv>seenI)toast('📩 '+(inv-seenI)+' yeni takım daveti var');
+    if(nu>seenN)toast('🔔 Takımınla ilgili '+(nu-seenN)+' yeni bildirim var');
+    lsSet('tm-inv',String(inv));lsSet('tm-note',String(nu));
+    var hb=$('#hTeams'),tot=inv+nu+(j.pending||0);
+    if(hb)hb.textContent='🛡️ Takımlar'+(tot?' ('+tot+')':'');
   }).catch(function(){});
 }
 
@@ -3244,7 +3266,10 @@ $('#tmBody').onclick=function(e){
   else if(a==='reject')tmAct('arcade_team_answer',{p_team:tid,p_uid:+b.dataset.u,p_accept:false},'İstek reddedildi');
   else if(a==='kick')tmConfirm('Üye çıkarılsın mı?',b.dataset.n+' takımdan çıkarılacak.','Evet, çıkar',function(){tmAct('arcade_team_kick',{p_team:tid,p_uid:+b.dataset.u},'👋 Üye çıkarıldı')});
   else if(a==='plist')tmPlayerList(tid);
-  else if(a==='add')tmAct('arcade_team_add',{p_team:tid,p_key:b.dataset.k},'➕ Üye eklendi');
+  else if(a==='add')tmAct('arcade_team_invite',{p_team:tid,p_key:b.dataset.k},'📨 Davet gönderildi');
+  else if(a==='inv-yes')tmAct('arcade_team_invite_answer',{p_team:+b.dataset.t,p_accept:true},'✅ Takıma katıldın');
+  else if(a==='inv-no')tmAct('arcade_team_invite_answer',{p_team:+b.dataset.t,p_accept:false},'Davet reddedildi');
+  else if(a==='notes-seen')tmAct('arcade_team_notes_seen',{},'');
   else if(a==='emo')tmAct('arcade_team_set_emoji',{p_team:tid,p_emo:+b.dataset.e},'🎨 Amblem güncellendi');
   else if(a==='rename')tmRename(tid);
   else if(a==='disband')tmConfirm('Takım dağıtılsın mı?','Tüm üyeler takımdan çıkar. Bu işlem geri alınamaz.','Evet, dağıt',function(){
